@@ -15,6 +15,7 @@ author_profile: true
       {% endif %}
       <div class="post-list__body">
         <h2 class="post-list__title">{{ post.title | markdownify | remove: "<p>" | remove: "</p>" }}</h2>
+        <p class="post-list__date"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %d, %Y" }}</time></p>
         <p class="post-list__excerpt">{{ post.excerpt | strip_html | truncatewords: 40 }}</p>
       </div>
     </a>
